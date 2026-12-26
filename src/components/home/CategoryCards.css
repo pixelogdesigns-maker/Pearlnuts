@@ -1,0 +1,43 @@
+/*
+ * "Shop by category" tiles. Each tile has two layers on the same coloured card:
+ *   the face (round picture + name) and the message (short text + Shop now link).
+ * Tapping the face swaps it for the message (data-open on the tile). The hidden layer is `inert`, so keyboards and screen readers only see one.
+ * Visitors who ask for reduced motion get no fade or lift (the global rule in index.css).
+ */
+
+.cat-face,
+.cat-msg {
+  transition:
+    opacity 260ms ease,
+    transform 260ms ease;
+}
+
+.cat-msg {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(0.94);
+  pointer-events: none;
+}
+.cat-tile[data-open] .cat-msg {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.cat-tile[data-open] .cat-face {
+  opacity: 0;
+  transform: scale(0.96);
+  pointer-events: none;
+}
+
+.cat-tile {
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+@media (hover: hover) {
+  .cat-tile:not([data-open]):hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 28px -14px rgb(9 43 32 / 0.55);
+  }
+}

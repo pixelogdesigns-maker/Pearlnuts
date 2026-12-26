@@ -1,0 +1,72 @@
+/*
+ * The picture beside "Nature's Goodness" on the home page: slides slide in one by one.
+ *
+ * Each slide is in one of three places (set by HeroSlider.tsx with data-state):
+ *   active   in view
+ *   leaving  just slid out to the left
+ *   (none)   parked off to the right, ready to slide in. It never animates, because nobody can see it move.
+ * Visitors who ask for reduced motion get no sliding at all (the slides swap), and the script does not start the auto-play.
+ */
+
+.hs-window {
+  /* clip the sideways travel but let the bowl's shadow and float show above and below */
+  overflow-x: clip;
+}
+
+.hs-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translate3d(100%, 0, 0);
+  pointer-events: none;
+}
+
+.hs-slide[data-state="active"],
+.hs-slide[data-state="leaving"] {
+  transition:
+    transform var(--hs-ms, 1000ms) cubic-bezier(0.65, 0, 0.35, 1),
+    opacity var(--hs-ms, 1000ms) cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hs-slide[data-state="active"] {
+  opacity: 1;
+  transform: none;
+}
+.hs-slide[data-state="leaving"] {
+  opacity: 0;
+  transform: translate3d(-100%, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-slide,
+  .hs-slide[data-state="active"],
+  .hs-slide[data-state="leaving"] {
+    transition: none;
+  }
+}
+
+/* The small link under the picture fades in when the slide changes. */
+.hs-caption {
+  animation: hs-fade 600ms ease both;
+}
+@keyframes hs-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* Sparkles around the gold coin. */
+.hs-sparkle {
+  animation: hs-twinkle 2.8s ease-in-out infinite;
+}
+@keyframes hs-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.6) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(20deg);
+  }
+}
